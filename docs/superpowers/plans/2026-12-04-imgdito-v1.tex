@@ -1,0 +1,949 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{imgDito v1 Implementation Plan}\label{imgdito-v1-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} An Android NativeActivity app (C++17) that adds text and/or logo watermarks to images at full quality and combines images into a watermarked PDF.
+
+\textbf{Architecture:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{core/}} is platform-free C++: image I/O, watermark rendering, compositing, and a minimal PDF writer. It is unit-tested on Linux.
+\item
+  \textbf{\texttt{gui/}} holds the vk\_canvas screens: picker, home, editor, export.
+\item
+  \textbf{\texttt{android/}} is the Gradle/CMake/NativeActivity host. It is modeled on Matrix\_Player and uses app\_shell\textquotesingle s \texttt{AndroidHost}.
+\end{itemize}
+
+\textbf{Tech Stack:}
+
+\begin{itemize}
+\tightlist
+\item
+  C++17
+\item
+  vk\_canvas (Vulkan canvas, \texttt{ui/widgets.hh}, app\_shell)
+\item
+  archive\_engine \texttt{arc\_fs}
+\item
+  libjpeg-turbo (TurboJPEG API)
+\item
+  stb\_image / stb\_image\_write
+\item
+  FreeType
+\item
+  zlib
+\item
+  CMake 3.22 and Gradle (AGP 9.2, NDK 29.0.14206865)
+\end{itemize}
+
+\textbf{Spec:} \texttt{docs/superpowers/specs/2026-12-04-imgdito-v1-design.md}
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Use \texttt{git\_wrapper} for every git operation, never plain \texttt{git}.
+\item
+  \texttt{core/} has no JNI, no Vulkan and no vk\_canvas UI. Its only dependencies are turbojpeg, stb, FreeType, zlib and \texttt{img\_decode\_kit}.
+\item
+  Output must never be downscaled: the export resolution equals the source resolution after EXIF orientation.
+\item
+  JPEG re-encode: quality 98, \texttt{TJSAMP\_444}.
+\item
+  PDF: one image per page, and the page is sized to the image at \textbf{150 dpi} (\texttt{pt\ =\ px\ *\ 72\ /\ 150}). JPEG sources are embedded byte-for-byte as \texttt{/DCTDecode}.
+\item
+  The watermark preview and the export call the same function, \texttt{wm::renderLayer}.
+\item
+  Android: minSdk 30, targetSdk 36, compileSdk 36, ABIs \texttt{arm64-v8a} and \texttt{x86\_64}, debug signing only. Never copy Matrix\_Player\textquotesingle s keystore or its passwords.
+\item
+  Storage: \texttt{MANAGE\_EXTERNAL\_STORAGE}. Outputs go to \texttt{\textless{}external\textgreater{}/Pictures/imgDito/} and \texttt{\textless{}external\textgreater{}/Documents/imgDito/}.
+\item
+  The picker sits behind \texttt{IFileSource}, so the future file-explorer project can replace it (TODO.md).
+\item
+  Reference repo: \texttt{/home/nerio/code/minervarr/Matrix\_Player} (read-only; copy its patterns, don\textquotesingle t edit it).
+\end{itemize}
+
+\subsection{Review Focus}\label{review-focus}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A portrait phone JPEG} (EXIF orientation 6) must come out upright in the exported image and in the PDF. Tests are in Task 2 (\texttt{exif\_orientation\_6\_rotates}) and Task 4 (\texttt{pdf\_orientation\_6\_uses\_cm}).
+\item
+  \textbf{A PNG with alpha} (for example a screenshot or a logo) must flatten onto white in the PDF without crashing. The PNG keeps its alpha when exported as a PNG. Tested in Task 4 (\texttt{pdf\_png\_with\_alpha}).
+\item
+  \textbf{A very large photo} (for example 8000×6000, 48 MP) must export without running out of memory. That means no more than 2 full-size RGBA buffers at once, plus a progress display. The pixel-count limit is tested in Task 3 (\texttt{render\_layer\_large\_image\_fast}); the rest is covered by the on-device check in Task 9.
+\item
+  \textbf{An empty watermark text with no logo} must give an untouched layer. The JPEG export then still re-encodes, but the PDF path stays byte-identical. Tested in Task 3 (\texttt{empty\_spec\_is\_transparent}).
+\item
+  \textbf{A file name with non-ASCII characters or spaces}, or a name that already exists in the output folder, must not overwrite anything; the export adds \texttt{\_1}, \texttt{\_2} and so on. Tested in Task 5 (\texttt{unique\_output\_path}).
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Repo scaffold, submodules, core CMake, Linux test harness}\label{task-1-repo-scaffold-submodules-core-cmake-linux-test-harness}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{.gitmodules} (via \texttt{git\_wrapper\ submodule\ add})
+\item
+  Create: \texttt{CMakeLists.txt} (desktop/test top level)
+\item
+  Create: \texttt{cmake/TurboJpeg.cmake}
+\item
+  Create: \texttt{core/CMakeLists.txt}
+\item
+  Create: \texttt{core/tests/test\_main.cc}
+\item
+  Create: \texttt{.gitignore}, \texttt{TODO.md}, \texttt{README.md}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the CMake target \texttt{imgdito\_core} (STATIC), which later tasks add sources to
+  \item
+    the test executable \texttt{imgdito\_core\_tests}, registered with CTest
+  \item
+    the macro \texttt{CHECK(cond)} in \texttt{core/tests/check.hh}, a tiny harness that prints file:line and exits non-zero
+  \item
+    \texttt{TEST(name)} auto-registration, with each test file self-registering
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 1: Add the submodules}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{git\_wrapper}\NormalTok{ submodule add https://github.com/minervarr/Vk\_Canvas\_Lb\_LAW.git framework/vk\_canvas}
+\ExtensionTok{git\_wrapper}\NormalTok{ submodule add https://github.com/minervarr/archive\_engine framework/archive\_engine}
+\ExtensionTok{git\_wrapper}\NormalTok{ submodule add https://github.com/libjpeg{-}turbo/libjpeg{-}turbo.git third\_party/libjpeg{-}turbo}
+\ExtensionTok{git\_wrapper}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}
+\end{Highlighting}
+\end{Shaded}
+
+  Pin each one to the commit Matrix\_Player currently uses (\texttt{git\_wrapper\ -C\ /home/nerio/code/minervarr/Matrix\_Player\ submodule\ status}).
+\item[$\square$]
+  \textbf{Step 2: Write \texttt{cmake/TurboJpeg.cmake}}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Move Matrix\_Player\textquotesingle s \texttt{ExternalProject\_Add(libjpeg\_turbo\_ext\ …)} block and the imported \texttt{turbojpeg-static} target (\texttt{Matrix\_Player/android/CMakeLists.txt:55-125}) here.
+  \item
+    Forward the NDK args only \texttt{if(ANDROID)}.
+  \item
+    It must be \texttt{include}d \textbf{before} \texttt{img\_decode\_kit} is added (see the comment there).
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 3: Write the top-level \texttt{CMakeLists.txt}}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    include TurboJpeg
+  \item
+    \texttt{add\_subdirectory(framework/vk\_canvas/first\_party/img\_decode\_kit/core)}
+  \item
+    FreeType: \texttt{add\_subdirectory(framework/vk\_canvas/first\_party/vulkan\_font\_engine/third\_party/freetype)} with PNG/HarfBuzz/Brotli/BZip2 disabled
+  \item
+    \texttt{find\_package(ZLIB\ REQUIRED)}
+  \item
+    \texttt{add\_subdirectory(core)}
+  \item
+    \texttt{enable\_testing()}
+  \end{itemize}
+
+  Write \texttt{core/CMakeLists.txt} with \texttt{imgdito\_core} linking \texttt{img\_decode\_kit\ turbojpeg-static\ freetype\ ZLIB::ZLIB} and the test executable. Add \texttt{stb\_image\_write.h}, copied from \texttt{framework/vk\_canvas/core/capture/}, into \texttt{core/third\_party/}.
+\item[$\square$]
+  \textbf{Step 4: Write a trivial test} \texttt{TEST(harness\_runs)\{\ CHECK(1+1==2);\ \}}. Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug }\KeywordTok{\&\&} \FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build }\KeywordTok{\&\&} \ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+  Expected: 1 test passed.
+\item[$\square$]
+  \textbf{Step 5: Write \texttt{TODO.md}} with the content from the spec\textquotesingle s "TODO.md content" section, word for word. Write \texttt{README.md} with the build commands only.
+\item[$\square$]
+  \textbf{Step 6: Commit}: \texttt{git\_wrapper\ add\ -A\ \&\&\ git\_wrapper\ commit\ -m\ "chore:\ scaffold\ imgDito,\ submodules,\ core\ test\ harness"}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 2: \texttt{core/image\_io}: decode, EXIF orientation, encode}{Task 2: core/image\_io: decode, EXIF orientation, encode}}\label{task-2-coreimage_io-decode-exif-orientation-encode}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{core/image\_io.hh}, \texttt{core/image\_io.cc}
+\item
+  Test: \texttt{core/tests/image\_io\_test.cc}, plus fixtures in \texttt{core/tests/data/}, generated by a test helper (see Step 1) and not committed as binaries
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{namespace}\NormalTok{ io }\OperatorTok{\{}
+\KeywordTok{enum} \KeywordTok{class}\NormalTok{ Format }\OperatorTok{\{}\NormalTok{ Jpeg}\OperatorTok{,}\NormalTok{ Png}\OperatorTok{,}\NormalTok{ Unknown }\OperatorTok{\};}
+\KeywordTok{struct}\NormalTok{ Image }\OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ rgba}\OperatorTok{;} \DataTypeTok{int}\NormalTok{ w }\OperatorTok{=} \DecValTok{0}\OperatorTok{,}\NormalTok{ h }\OperatorTok{=} \DecValTok{0}\OperatorTok{;} \OperatorTok{\};}   \CommentTok{// straight alpha}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ readFile}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ path}\OperatorTok{);}           \CommentTok{// empty on error}
+\DataTypeTok{bool}\NormalTok{ writeFile}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ path}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ bytes}\OperatorTok{);}
+\NormalTok{Format sniff}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ bytes}\OperatorTok{);}
+\DataTypeTok{int}\NormalTok{  exifOrientation}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ jpeg}\OperatorTok{);}           \CommentTok{// 1..8, 1 if absent}
+\DataTypeTok{bool}\NormalTok{ jpegSize}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ jpeg}\OperatorTok{,} \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ w}\OperatorTok{,} \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ h}\OperatorTok{);}  \CommentTok{// header only, pre{-}orientation}
+\NormalTok{Image decodeFull}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ bytes}\OperatorTok{);}              \CommentTok{// full res, orientation APPLIED}
+\DataTypeTok{void}\NormalTok{  applyOrientation}\OperatorTok{(}\NormalTok{Image}\OperatorTok{\&}\NormalTok{ img}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ orientation}\OperatorTok{);}              \CommentTok{// in place}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ encodeJpeg}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Image}\OperatorTok{\&}\NormalTok{ img}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ quality }\OperatorTok{=} \DecValTok{98}\OperatorTok{);}   \CommentTok{// TJSAMP\_444, alpha dropped}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ encodePng}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Image}\OperatorTok{\&}\NormalTok{ img}\OperatorTok{);}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ extractExifApp1}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ jpeg}\OperatorTok{);} \CommentTok{// whole APP1 segment or empty}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ insertExifApp1}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ jpeg}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}}\NormalTok{ app1}\OperatorTok{);} \CommentTok{// orientation tag rewritten to 1}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing tests} in \texttt{image\_io\_test.cc}. Fixtures are made in-test: build a 64×32 RGBA gradient, then \texttt{encodeJpeg} it. For the orientation case, splice in a hand-built minimal APP1 (Exif, big-endian TIFF, one IFD entry 0x0112 = 6).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{jpeg\_roundtrip\_psnr}: encode the gradient at q98, \texttt{decodeFull} it, and require PSNR \textgreater{} 45 dB and w,h = 64,32.
+  \item
+    \texttt{png\_roundtrip\_exact}: encode PNG then decode; \texttt{rgba} is byte-equal, alpha included.
+  \item
+    \texttt{sniff\_formats}: Jpeg, Png, and Unknown for \texttt{\{0,1,2\}}.
+  \item
+    \texttt{exif\_orientation\_6\_rotates}: \texttt{exifOrientation} gives 6, and \texttt{decodeFull} returns w=32, h=64. The pixel at original (0,0) ends up at (31,0), i.e. a 90° clockwise rotation.
+  \item
+    \texttt{apply\_orientation\_all\_8}: for each orientation 1--8, the dimensions swap exactly for 5--8, and a marked corner pixel lands at the EXIF-spec position.
+  \item
+    \texttt{exif\_reinsert\_resets\_orientation}: \texttt{exifOrientation(insertExifApp1(encodeJpeg(img),\ extractExifApp1(src)))} gives 1, and the app1 size is unchanged.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: Run} \texttt{ctest\ -\/-test-dir\ build\ -R\ image\_io}. Expected: FAIL (link errors or undefined).
+\item[$\square$]
+  \textbf{Step 3: Implement}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Decode with \texttt{tjDecompress2(TJPF\_RGBA)} for JPEG and \texttt{stbi\_load\_from\_memory(...,4)} for PNG.
+  \item
+    Encode with \texttt{tjCompress2(TJPF\_RGBA,\ TJSAMP\_444,\ quality,\ TJFLAG\_ACCURATEDCT)} and \texttt{stbi\_write\_png\_to\_func}.
+  \item
+    EXIF parsing is a small hand-written APP1/TIFF IFD0 walker that handles both byte orders and bounds-checks every read. On malformed data it returns 1.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 4: Run tests.} Expected: all \texttt{image\_io} tests pass.
+\item[$\square$]
+  \textbf{Step 5: Commit}: \texttt{feat(core):\ image\ decode/encode\ with\ EXIF\ orientation}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 3: \texttt{core/watermark} + \texttt{core/compose}}{Task 3: core/watermark + core/compose}}\label{task-3-corewatermark--corecompose}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{core/watermark.hh}, \texttt{core/watermark.cc}, \texttt{core/compose.hh}, \texttt{core/compose.cc}
+\item
+  Create: \texttt{assets/fonts/Inter-SemiBold.ttf} (OFL; copy from Matrix\_Player\textquotesingle s \texttt{assets/fonts} submodule if present, otherwise download Inter from the official GitHub release, and include \texttt{OFL.txt})
+\item
+  Test: \texttt{core/tests/watermark\_test.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\item
+  Consumes: \texttt{io::Image}, \texttt{resampleRGBA} (\texttt{img\_decode.hh}).
+\item
+  Produces:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{namespace}\NormalTok{ wm }\OperatorTok{\{}
+\KeywordTok{enum} \KeywordTok{class}\NormalTok{ Anchor }\OperatorTok{\{}\NormalTok{ TL}\OperatorTok{,}\NormalTok{ T}\OperatorTok{,}\NormalTok{ TR}\OperatorTok{,}\NormalTok{ L}\OperatorTok{,}\NormalTok{ C}\OperatorTok{,}\NormalTok{ R}\OperatorTok{,}\NormalTok{ BL}\OperatorTok{,}\NormalTok{ B}\OperatorTok{,}\NormalTok{ BR }\OperatorTok{\};}
+\KeywordTok{struct}\NormalTok{ TextSpec }\OperatorTok{\{} \BuiltInTok{std::}\NormalTok{string utf8}\OperatorTok{;} \DataTypeTok{uint32\_t}\NormalTok{ rgba }\OperatorTok{=} \BaseNTok{0xFFFFFFFF}\OperatorTok{;} \DataTypeTok{float}\NormalTok{ sizePct }\OperatorTok{=} \FloatTok{5.0}\BuiltInTok{f}\OperatorTok{;} \OperatorTok{\};} \CommentTok{// \% of short side}
+\KeywordTok{struct}\NormalTok{ LogoSpec }\OperatorTok{\{}\NormalTok{ io}\OperatorTok{::}\NormalTok{Image image}\OperatorTok{;} \DataTypeTok{float}\NormalTok{ widthPct }\OperatorTok{=} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{;} \OperatorTok{\};}                          \CommentTok{// \% of short side}
+\KeywordTok{struct}\NormalTok{ Spec }\OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\NormalTok{TextSpec}\OperatorTok{\textgreater{}}\NormalTok{ text}\OperatorTok{;} \BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\NormalTok{LogoSpec}\OperatorTok{\textgreater{}}\NormalTok{ logo}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ opacity }\OperatorTok{=} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{;}      \CommentTok{// 0..1, applied to whole stamp}
+    \DataTypeTok{float}\NormalTok{ rotationDeg }\OperatorTok{=} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{;}  \CommentTok{// CCW}
+\NormalTok{    Anchor anchor }\OperatorTok{=}\NormalTok{ Anchor}\OperatorTok{::}\NormalTok{BR}\OperatorTok{;} \DataTypeTok{float}\NormalTok{ marginPct }\OperatorTok{=} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{;} \DataTypeTok{bool}\NormalTok{ tiled }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\OperatorTok{\};}
+\DataTypeTok{bool}\NormalTok{ loadFont}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{uint8\_t}\OperatorTok{\textgreater{}\&}\NormalTok{ ttf}\OperatorTok{);}       \CommentTok{// once per process; FreeType face kept internally}
+\NormalTok{io}\OperatorTok{::}\NormalTok{Image renderLayer}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Spec}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ w}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ h}\OperatorTok{);}  \CommentTok{// RGBA straight alpha, w x h, transparent where empty}
+\DataTypeTok{bool}\NormalTok{ isEmpty}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Spec}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{);}
+\OperatorTok{\}}
+\KeywordTok{namespace}\NormalTok{ compose }\OperatorTok{\{} \DataTypeTok{void}\NormalTok{ over}\OperatorTok{(}\NormalTok{io}\OperatorTok{::}\NormalTok{Image}\OperatorTok{\&}\NormalTok{ dst}\OperatorTok{,} \AttributeTok{const}\NormalTok{ io}\OperatorTok{::}\NormalTok{Image}\OperatorTok{\&}\NormalTok{ layer}\OperatorTok{);} \OperatorTok{\}} \CommentTok{// same size required; dst alpha preserved}
+\end{Highlighting}
+\end{Shaded}
+
+  The stamp is the logo with the text underneath it, centered, with a gap of 0.25 × the text size. Every dimension is a percentage of the short side, which is what makes a preview at any size match the export. The stamp is rotated about its center using bilinear inverse mapping, then placed by \texttt{anchor}/\texttt{marginPct}. When \texttt{tiled}, it repeats on a grid with a pitch of 1.6 × the stamp\textquotesingle s size, offset by half a pitch on every other row.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing tests}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{empty\_spec\_is\_transparent}: \texttt{renderLayer(\{\},\ 100,\ 50)} has every alpha at 0, and \texttt{isEmpty} is true.
+  \item
+    \texttt{logo\_only\_br\_position}: a 10×10 opaque red logo with widthPct=10 on a 200×100 image and margin 0. The red pixels sit inside the bottom-right 10×10 box, and pixel (195,95) has alpha ≈ 255×opacity (±2).
+  \item
+    \texttt{opacity\_scales\_alpha}: the same logo at opacity 0.25 gives max alpha 64±2.
+  \item
+    \texttt{text\_renders\_pixels}: the text "WM" with the font loaded from \texttt{assets/fonts/Inter-SemiBold.ttf} gives more than 0 non-transparent pixels, all inside the BR quadrant.
+  \item
+    \texttt{scale\_invariance}: the layer bounding box for 400×200 equals 2× the box for 200×100 (±2 px).
+  \item
+    \texttt{tiled\_covers\_quadrants}: with \texttt{tiled=true}, all four quadrants contain non-zero alpha.
+  \item
+    \texttt{compose\_over\_math}: a dst pixel of (0,0,0,255) under a layer pixel of (255,255,255,128) gives (128±1,\ldots,255).
+  \item
+    \texttt{render\_layer\_large\_image\_fast}: an 8000×6000 logo-only layer renders in under 1.5 s in a Release build. Skip it in Debug with \texttt{\#ifdef\ NDEBUG}.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: Run.} Expected: FAIL.
+\item[$\square$]
+  \textbf{Step 3: Implement}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Text uses FreeType \texttt{FT\_Set\_Pixel\_Sizes}, then \texttt{FT\_Load\_Char(FT\_LOAD\_RENDER)} per codepoint. Decode UTF-8 to codepoints and lay out with advance plus kerning.
+  \item
+    Coverage × color goes into a stamp buffer.
+  \item
+    The logo goes through \texttt{resampleRGBA} to its target width.
+  \item
+    Rotate, then blit or tile into the layer.
+  \item
+    Pixels outside the stamp are never touched, so the cost scales with the stamp\textquotesingle s area rather than the image\textquotesingle s area. The tiled case is the exception.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 4: Run.} Expected: PASS.
+\item[$\square$]
+  \textbf{Step 5: Commit}: \texttt{feat(core):\ watermark\ layer\ rendering\ and\ compositing}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 4: \texttt{core/pdf\_writer}}{Task 4: core/pdf\_writer}}\label{task-4-corepdf_writer}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{core/pdf\_writer.hh}, \texttt{core/pdf\_writer.cc}
+\item
+  Test: \texttt{core/tests/pdf\_writer\_test.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{io::*}, \texttt{wm::renderLayer}, zlib \texttt{compress2}.
+\item
+  Produces:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{namespace}\NormalTok{ pdf }\OperatorTok{\{}
+\KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ kDpi }\OperatorTok{=} \FloatTok{150.0}\BuiltInTok{f}\OperatorTok{;}
+\KeywordTok{struct}\NormalTok{ PageSource }\OperatorTok{\{} \BuiltInTok{std::}\NormalTok{string path}\OperatorTok{;} \OperatorTok{\};}                 \CommentTok{// jpg/jpeg/png}
+\KeywordTok{using}\NormalTok{ Progress }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{function}\OperatorTok{\textless{}}\DataTypeTok{void}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ done}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ total}\OperatorTok{)\textgreater{};}
+\CommentTok{// Writes the PDF to outPath. Watermark layer rendered per page at the page\textquotesingle{}s oriented pixel size.}
+\DataTypeTok{bool}\NormalTok{ writeImagesPdf}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{PageSource}\OperatorTok{\textgreater{}\&}\NormalTok{ pages}\OperatorTok{,} \AttributeTok{const}\NormalTok{ wm}\OperatorTok{::}\NormalTok{Spec}\OperatorTok{\&}\NormalTok{ spec}\OperatorTok{,}
+                    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ outPath}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ err}\OperatorTok{,}\NormalTok{ Progress p }\OperatorTok{=} \OperatorTok{\{\});}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+  How each page is built:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{JPEG:} an XObject with \texttt{/Filter\ /DCTDecode}, carrying the raw file bytes. \texttt{/ColorSpace} is \texttt{/DeviceRGB}, \texttt{/DeviceGray} or \texttt{/DeviceCMYK} according to the SOF component count; CMYK also gets \texttt{/Decode\ {[}1\ 0\ 1\ 0\ 1\ 0\ 1\ 0{]}} when an Adobe APP14 marker is present. Orientation is not applied to the pixels: the content-stream \texttt{cm} matrix maps the stored image onto the oriented page.
+  \item
+    \textbf{PNG:} decoded RGB goes in with \texttt{/FlateDecode}. If it has any alpha below 255, it is first composited onto white; PDFs are for print and view, so alpha isn\textquotesingle t needed there.
+  \item
+    \textbf{Watermark:} if \texttt{!wm::isEmpty}, the RGB pixels go into an XObject with \texttt{/FlateDecode} and the alpha into a second XObject used as its \texttt{/SMask}, also Flate.
+  \item
+    \textbf{Page:} \texttt{/MediaBox\ {[}0\ 0\ W\ H{]}} with W,H = oriented px × 72/150. The content draws the photo, then the watermark.
+  \item
+    \textbf{File structure:} a classic xref table and a trailer.
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 1: Write the failing tests.} Fixtures are written to a temp dir with \texttt{io::encodeJpeg} / \texttt{encodePng}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{pdf\_two\_pages\_valid}: one JPEG and one PNG produce a file that passes \texttt{system("qpdf\ -\/-check\ out.pdf")\ ==\ 0}. Use \texttt{qpdf\ -\/-show-npages} to confirm there are 2 pages.
+  \item
+    \texttt{pdf\_jpeg\_bytes\_identical}: run \texttt{pdfimages\ -j\ out.pdf\ prefix}, and the extracted \texttt{prefix-000.jpg} is byte-equal to the source JPEG.
+  \item
+    \texttt{pdf\_page\_size\_150dpi}: a 300×150 JPEG gives a MediaBox of \texttt{{[}0\ 0\ 144\ 72{]}}. Check it by searching the written bytes or with \texttt{qpdf\ -\/-json}.
+  \item
+    \texttt{pdf\_orientation\_6\_uses\_cm}: a 64×32 JPEG with orientation 6 gives a MediaBox of \texttt{{[}0\ 0\ 15.36\ 30.72{]}}, and the file still passes \texttt{qpdf\ -\/-check}.
+  \item
+    \texttt{pdf\_png\_with\_alpha}: a PNG with alpha=0 pixels produces a valid PDF.
+  \item
+    \texttt{pdf\_watermark\_adds\_smask}: a non-empty spec makes the output contain \texttt{/SMask}; an empty spec makes it contain none.
+  \item
+    \texttt{pdf\_missing\_file\_errors}: a nonexistent path returns false, \texttt{err} is non-empty, and no output file is left behind (write to \texttt{out.tmp} and rename on success).
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: Run.} Expected: FAIL.
+\item[$\square$]
+  \textbf{Step 3: Implement.} The \texttt{cm} matrices for EXIF orientations 1--8 with the image drawn at oriented size W×H (stored size w×h; swapped when o≥5) are:
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}ll@{}}
+  \toprule\noalign{}
+  o & cm \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  1 & \texttt{{[}W\ 0\ 0\ H\ 0\ 0{]}} \\
+  2 & \texttt{{[}-W\ 0\ 0\ H\ W\ 0{]}} \\
+  3 & \texttt{{[}-W\ 0\ 0\ -H\ W\ H{]}} \\
+  4 & \texttt{{[}W\ 0\ 0\ -H\ 0\ H{]}} \\
+  5 & \texttt{{[}0\ -H\ -W\ 0\ W\ H{]}} \\
+  6 & \texttt{{[}0\ -H\ W\ 0\ 0\ H{]}} \\
+  7 & \texttt{{[}0\ H\ W\ 0\ 0\ 0{]}} \\
+  8 & \texttt{{[}0\ H\ -W\ 0\ W\ 0{]}} \\
+  \end{longtable}
+  }
+
+  Here W,H are in points. Verify each one visually once by rendering with \texttt{pdftoppm} (Step 4).
+\item[$\square$]
+  \textbf{Step 4: Run tests.} Then render manually: \texttt{pdftoppm\ -png\ -r\ 20\ out.pdf\ /tmp/claude-1000/s/580141900421/scratchpad/p} for an orientation-6 fixture with a marked corner, and Read the PNG. The marked corner should be at the top-right.
+\item[$\square$]
+  \textbf{Step 5: Commit}: \texttt{feat(core):\ lossless\ images-to-PDF\ writer\ with\ watermark\ SMask}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 5: \texttt{core/export}: single-image export and naming}{Task 5: core/export: single-image export and naming}}\label{task-5-coreexport-single-image-export-and-naming}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{core/export.hh}, \texttt{core/export.cc}
+\item
+  Test: \texttt{core/tests/export\_test.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{namespace}\NormalTok{ xport }\OperatorTok{\{}
+\BuiltInTok{std::}\NormalTok{string uniqueOutputPath}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ dir}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ stem}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ ext}\OperatorTok{);} \CommentTok{// dir/stem.ext, else stem\_1.ext, stem\_2.ext...}
+\CommentTok{// Decode full{-}res, orient, composite renderLayer, re{-}encode same format (JPEG q98 444 + EXIF w/ orientation=1; PNG).}
+\DataTypeTok{bool}\NormalTok{ exportImage}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ srcPath}\OperatorTok{,} \AttributeTok{const}\NormalTok{ wm}\OperatorTok{::}\NormalTok{Spec}\OperatorTok{\&}\NormalTok{ spec}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ outDir}\OperatorTok{,}
+                 \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ outPath}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ err}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+  The output stem is \texttt{\textless{}source\ stem\textgreater{}\_wm}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing tests}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{unique\_output\_path}: with \texttt{a\_wm.jpg} already present, the result is \texttt{a\_wm\_1.jpg}; with \texttt{\_1} also present, it is \texttt{\_2}. Also test a UTF-8 stem such as \texttt{"foto\ ñ"}.
+  \item
+    \texttt{export\_jpeg\_same\_size\_and\_format}: a 64×32 orientation-6 JPEG produces a JPEG output with orientation 1, size 32×64, and EXIF present.
+  \item
+    \texttt{export\_png\_keeps\_alpha}: a PNG with a transparent pixel outside the stamp keeps alpha 0 at that pixel.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Steps 2--4:} run (expect FAIL), implement, run (expect PASS).
+\item[$\square$]
+  \textbf{Step 5: Commit}: \texttt{feat(core):\ single-image\ watermark\ export}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 6: Android host skeleton: an empty vk\_canvas window on a device}\label{task-6-android-host-skeleton-an-empty-vk_canvas-window-on-a-device}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{android/settings.gradle}, \texttt{android/build.gradle}, \texttt{android/gradle.properties}, \texttt{android/gradlew} + \texttt{gradle/wrapper/*} (copied from Matrix\_Player)
+\item
+  Create: \texttt{android/app/build.gradle}, \texttt{android/app/src/main/AndroidManifest.xml}, \texttt{android/app/src/main/java/io/nava/imgdito/ImgDitoActivity.java}, \texttt{android/app/src/main/res/values/strings.xml}
+\item
+  Create: \texttt{android/CMakeLists.txt}, \texttt{android/src/main.cc}
+\item
+  Create: \texttt{gui/app\_window.hh}, \texttt{gui/app\_window.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{AppView}/\texttt{Host} (\texttt{framework/vk\_canvas/app\_shell/app\_view.hh}, \texttt{host.hh}) and \texttt{AndroidHost} (\texttt{app\_shell/os/android\_host.hh}).
+\item
+  Produces: \texttt{class\ AppWindow\ :\ public\ AppView} with \texttt{bool\ create(std::unique\_ptr\textless{}Host\textgreater{})}, \texttt{void\ run()}, \texttt{void\ shutdown()}, and \texttt{Host\&\ host()}. It owns the Renderer, the Canvas setup and the font. Later screens draw through \texttt{void\ AppWindow::drawFrame()}, which dispatches on \texttt{enum\ class\ Screen\ \{\ Home,\ Picker,\ Editor,\ Export\ \}}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the Gradle files}, modeled on \texttt{Matrix\_Player/android/\{settings,build\}.gradle} and \texttt{app/build.gradle}, with these differences:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{namespace}/\texttt{applicationId} is \texttt{io.nava.imgdito}
+  \item
+    minSdk 30, targetSdk 36
+  \item
+    ABI filters \texttt{arm64-v8a} and \texttt{x86\_64}
+  \item
+    debug signing only
+  \item
+    extra Java src dir: \texttt{../../framework/vk\_canvas/app\_shell/platform/android/java} only
+  \item
+    keep the \texttt{afterEvaluate} hook that makes the merge-assets tasks depend on \texttt{buildCMake*}
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: Write the manifest}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    activity \texttt{.ImgDitoActivity} with \texttt{android:configChanges} copied from Matrix\_Player, \texttt{launchMode="singleTask"}, and the \texttt{android.app.lib\_name} meta-data set to \texttt{imgdito}
+  \item
+    permission \texttt{MANAGE\_EXTERNAL\_STORAGE}
+  \item
+    the Java class is just \texttt{extends\ io.nava.appshell.AppShellActivity\ \{\ static\ \{\ System.loadLibrary("imgdito");\ \}\ \}}
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 3: Write \texttt{android/CMakeLists.txt}}, following \texttt{Matrix\_Player/android/CMakeLists.txt} in this order:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{include(../cmake/TurboJpeg.cmake)}
+  \item
+    vk\_canvas core, then the shaders (the same \texttt{vce\_compile\_slang} calls as \texttt{framework/vk\_canvas/platform/android/CMakeLists.txt}), then app\_shell
+  \item
+    \texttt{arc\_fs} (with \texttt{ARC\_BUILD\_ARCHIVE/NET/TAG\ OFF}, \texttt{FS\ ON})
+  \item
+    \texttt{core/}
+  \item
+    add \texttt{assets/fonts/Inter-SemiBold.ttf} to \texttt{app/src/main/assets/fonts/}
+  \item
+    \texttt{add\_library(imgdito\ SHARED\ src/main.cc\ ../gui/*.cc\ \$\{NATIVE\_APP\_GLUE\}/android\_native\_app\_glue.c)}
+  \item
+    \texttt{-u\ ANativeActivity\_onCreate}
+  \item
+    link \texttt{imgdito\_core\ app\_shell\ app\_shell\_android\ arc\_fs\ vk\_canvas\_core\ android\ log\ z}
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 4: Write \texttt{main.cc}}, copying the structure of \texttt{Matrix\_Player/android/src/main.cc}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{arc::fs::setPlatformDirs} and \texttt{setAllFilesAccess(has\_all\_files\_access(...))}, then \texttt{AppWindow\ w;\ w.create(std::make\_unique\textless{}AndroidHost\textgreater{}(state,\ …));\ w.run();\ w.shutdown();} inside a try/catch that logs to the \texttt{imgDito} tag
+  \item
+    \texttt{AppWindow} draws a dark background and the centered text "imgDito"
+  \item
+    Renderer setup and the run loop follow Matrix\_Player\textquotesingle s \texttt{PlayerWindow::create}/\texttt{run} and the pattern in app\_shell\textquotesingle s CLAUDE.md
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 5: Build and run on a device or emulator}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android }\KeywordTok{\&\&} \FunctionTok{sh}\NormalTok{ gradlew assembleDebug }\AttributeTok{{-}{-}no{-}daemon}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\ExtensionTok{adb}\NormalTok{ shell am start }\AttributeTok{{-}n}\NormalTok{ io.nava.imgdito/.ImgDitoActivity}
+\ExtensionTok{adb}\NormalTok{ logcat imgDito:V AndroidHost:V DEBUG:V libc:E }\StringTok{\textquotesingle{}*:S\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+  Expected: the build succeeds, and a screenshot (\texttt{mcp\_\_rea\_\_capture\_adb\_screen} or \texttt{adb\ exec-out\ screencap\ -p}) shows "imgDito". Rotating the screen and going to the background and back does not crash.
+\item[$\square$]
+  \textbf{Step 6: Commit}: \texttt{feat(android):\ NativeActivity\ host\ with\ empty\ vk\_canvas\ window}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 7: Storage permission + \texttt{IFileSource} + \texttt{SimplePicker}}{Task 7: Storage permission + IFileSource + SimplePicker}}\label{task-7-storage-permission--ifilesource--simplepicker}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{gui/file\_source.hh}, \texttt{gui/simple\_picker.hh}, \texttt{gui/simple\_picker.cc}
+\item
+  Create: \texttt{gui/tests/simple\_picker\_test.cc} (Linux, model only), registered in the top-level CMake
+\item
+  Modify: \texttt{gui/app\_window.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{arc::fs::listDir}, \texttt{arc::fs::layout} and \texttt{arc::fs::Entry} (\texttt{framework/archive\_engine/core/fs/\{walk,paths\}.hh}); \texttt{request\_all\_files\_access} and \texttt{has\_all\_files\_access} (\texttt{app\_shell/os/storage\_permission.hh}).
+\item
+  Produces:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{struct}\NormalTok{ PickRequest }\OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ extensions}\OperatorTok{;} \DataTypeTok{bool}\NormalTok{ multi }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;} \OperatorTok{\};}   \CommentTok{// lowercase, no dot}
+\KeywordTok{using}\NormalTok{ PickResult }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{function}\OperatorTok{\textless{}}\DataTypeTok{void}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ pathsInOrder}\OperatorTok{)\textgreater{};}    \CommentTok{// empty = cancelled}
+\KeywordTok{class}\NormalTok{ IFileSource }\OperatorTok{\{} \KeywordTok{public}\OperatorTok{:} \KeywordTok{virtual} \OperatorTok{\textasciitilde{}}\NormalTok{IFileSource}\OperatorTok{()} \OperatorTok{=} \ControlFlowTok{default}\OperatorTok{;}
+    \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ begin}\OperatorTok{(}\AttributeTok{const}\NormalTok{ PickRequest}\OperatorTok{\&,}\NormalTok{ PickResult}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;} \KeywordTok{virtual} \DataTypeTok{bool}\NormalTok{ active}\OperatorTok{()} \AttributeTok{const} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ draw}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&,} \AttributeTok{const}\NormalTok{ FrameInput}\OperatorTok{\&)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;} \OperatorTok{\};}   \CommentTok{// the TODO\textquotesingle{}s file explorer implements this later}
+\KeywordTok{class}\NormalTok{ PickerModel }\OperatorTok{\{}      \CommentTok{// UI{-}free, testable}
+\KeywordTok{public}\OperatorTok{:} \DataTypeTok{void}\NormalTok{ open}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ dir}\OperatorTok{);} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{arc}\OperatorTok{::}\NormalTok{fs}\OperatorTok{::}\NormalTok{Entry}\OperatorTok{\textgreater{}\&}\NormalTok{ rows}\OperatorTok{()} \AttributeTok{const}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{ hasParent}\OperatorTok{()} \AttributeTok{const}\OperatorTok{;} \DataTypeTok{void}\NormalTok{ up}\OperatorTok{();} \DataTypeTok{void}\NormalTok{ activate}\OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ row}\OperatorTok{);}   \CommentTok{// dir {-}\textgreater{} enter, file {-}\textgreater{} toggle select}
+    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}\&}\NormalTok{ selection}\OperatorTok{()} \AttributeTok{const}\OperatorTok{;}               \CommentTok{// in tap order}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{pair}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{,}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}\textgreater{}}\NormalTok{ shortcuts}\OperatorTok{()} \AttributeTok{const}\OperatorTok{;} \CommentTok{// \{label, path\}: Pictures, DCIM, Download, Documents}
+    \DataTypeTok{void}\NormalTok{ setFilter}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ exts}\OperatorTok{);} \OperatorTok{\};}
+\KeywordTok{class}\NormalTok{ SimplePicker }\OperatorTok{:} \KeywordTok{public}\NormalTok{ IFileSource }\OperatorTok{\{} \CommentTok{/* draws PickerModel with drawScrollList + header + "Done (n)" / "Cancel" */} \OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing model tests} against a temp dir tree.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{filter\_by\_extension}: \texttt{.JPG}, \texttt{.png} and \texttt{.txt} give 2 file rows; directories are always shown; the check is case-insensitive.
+  \item
+    \texttt{selection\_order}: activating b, then a, then b again, then c gives \texttt{\{a,\ c\}}.
+  \item
+    \texttt{up\_stops\_at\_root}.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Steps 2--4:} run (expect FAIL), implement, run (expect PASS).
+\item[$\square$]
+  \textbf{Step 5: Wire it into AppWindow}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    On start, if \texttt{!has\_all\_files\_access}, show a "Grant storage access" button that calls \texttt{request\_all\_files\_access}. Re-check in \texttt{onAppForegrounded} (that is the loop pitfall Matrix\_Player\textquotesingle s CLAUDE.md warns about).
+  \item
+    Each picker row shows a "✓ n" badge with its position in the selection.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 6:} Build, install, grant access, open the picker and select 3 JPEGs, then check the screenshot. Commit: \texttt{feat(gui):\ storage\ permission\ and\ simple\ file\ picker\ behind\ IFileSource}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 8: Home, Editor (live preview) and Export screens}\label{task-8-home-editor-live-preview-and-export-screens}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{gui/home\_view.\{hh,cc\}}, \texttt{gui/editor\_view.\{hh,cc\}}, \texttt{gui/export\_view.\{hh,cc\}}, \texttt{gui/export\_worker.\{hh,cc\}}
+\item
+  Modify: \texttt{gui/app\_window.\{hh,cc\}}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{IFileSource}, \texttt{wm::Spec/renderLayer/loadFont}, \texttt{xport::exportImage}, \texttt{pdf::writeImagesPdf}, \texttt{decodeImageScaled(kContain)}, \texttt{Canvas::image} / the texture upload used by Matrix\_Player (\texttt{framework/vk\_canvas/core/gpu/art\_texture.hh}), \texttt{Host::postAppEvent}.
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{struct\ Session\ \{\ std::vector\textless{}std::string\textgreater{}\ images;\ wm::Spec\ spec;\ std::optional\textless{}std::string\textgreater{}\ logoPath;\ \}}, owned by AppWindow
+  \item
+    \texttt{class\ ExportWorker\ \{\ void\ start(Job,\ Host\&);\ bool\ busy()\ const;\ Progress\ progress()\ const;\ Result\ take();\ \}} with \texttt{enum\ AppEvent\ \{\ ExportProgress\ =\ 100,\ ExportDone\ =\ 101\ \}}
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write \texttt{ExportWorker}}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    It is a single \texttt{std::thread}.
+  \item
+    \texttt{Job} is either images or a PDF.
+  \item
+    Output dirs are \texttt{Layout.pictures\ +\ "/imgDito"} and \texttt{Layout.documents\ +\ "/imgDito"}, created if missing. The PDF is named \texttt{imgDito\_YYYYMMDD\_HHMMSS.pdf}.
+  \item
+    It posts \texttt{ExportProgress} and \texttt{ExportDone}.
+  \item
+    Follow the done-list plus \texttt{postAppEvent} pattern in \texttt{Matrix\_Player/gui/src/player\_view.cc:\textasciitilde{}2630}.
+  \item
+    Write a Linux test, \texttt{export\_worker\_runs\_job}, that runs a 2-image PDF job with a fake Host that records \texttt{postAppEvent} calls. Expect the file to exist and \texttt{ExportDone} to be posted.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: Home}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Rows show a thumbnail (decoded with \texttt{kContain} at the row height), the file name, and up/down/remove buttons.
+  \item
+    Buttons: "Add images" (opens the picker with jpg/jpeg/png), "Watermark\ldots", "Export images" and "Make PDF".
+  \item
+    Disable the export buttons when the list is empty.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 3: Editor}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The top \textasciitilde60\% is the current image, aspect-fit.
+  \item
+    The preview layer is \texttt{wm::renderLayer(spec,\ previewW,\ previewH)} at the fitted size, uploaded as a texture and drawn over the photo. Re-render only when the spec changes.
+  \item
+    The controls use \texttt{drawTextField} (the text; this needs \texttt{host.showKeyboard}), \texttt{drawSlider} (size \%, opacity, rotation −90..90, logo width \%), \texttt{drawSegmented} (the 9-anchor grid as 3 segmented rows, plus Tiled on/off), "Pick logo" (the picker with png only; the logo is decoded once at full resolution) and "Remove logo".
+  \item
+    Swiping left or right changes the current image.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 4: Export} shows a progress bar from \texttt{ExportProgress} and, once finished, the output path(s) plus a "Done" button. After a successful image export, call \texttt{MediaScannerConnection.scanFile} through JNI with \texttt{jni\_util.hh}\textquotesingle s \texttt{env\_for} + \texttt{check\_exc}, using a static Java method call (no new Java file needed). Put this in the new \texttt{gui/media\_scan\_android.cc}, with a no-op on Linux.
+\item[$\square$]
+  \textbf{Step 5: Verify on device}: pick 4 photos, set the text "© imgDito" plus a logo, then Export images and Make PDF. Pull the outputs with \texttt{adb\ pull\ /sdcard/Pictures/imgDito\ /sdcard/Documents/imgDito}, then:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{pdfimages\ -list} shows the original resolutions with \texttt{jpeg} encoding
+  \item
+    \texttt{qpdf\ -\/-check} passes
+  \item
+    \texttt{pdftoppm} renders the pages, and a Read of them shows the watermark in the same place as the editor screenshot
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 6: Commit}: \texttt{feat(gui):\ home,\ watermark\ editor\ with\ live\ preview,\ export}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 9: End-to-end verification and docs}\label{task-9-end-to-end-verification-and-docs}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{README.md} (build, install, usage), \texttt{TODO.md} (check it\textquotesingle s still accurate)
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1:} Run the full Linux suite in Release: \texttt{cmake\ -B\ build-rel\ -DCMAKE\_BUILD\_TYPE=Release\ \&\&\ cmake\ -\/-build\ build-rel\ \&\&\ ctest\ -\/-test-dir\ build-rel}. Expected: all pass, including \texttt{render\_layer\_large\_image\_fast}.
+\item[$\square$]
+  \textbf{Step 2:} On the device, with a real 48 MP photo or a synthetic 8000×6000 JPEG pushed via adb, export an image and a PDF.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    No crash, and \texttt{adb\ shell\ dumpsys\ meminfo\ io.nava.imgdito} during the export stays under 600 MB PSS.
+  \item
+    The output is upright and at full resolution.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 3:} Run the Review Focus items 1--5 on the device; record the results in the final message.
+\item[$\square$]
+  \textbf{Step 4: Commit}: \texttt{docs:\ build\ and\ usage;\ v1\ verified\ on\ device}
+\end{itemize}
+
+\end{document}

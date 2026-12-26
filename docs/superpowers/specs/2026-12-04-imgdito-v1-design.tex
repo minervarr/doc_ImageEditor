@@ -1,0 +1,364 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{imgDito v1: Design and Plan}\label{imgdito-v1-design-and-plan}
+
+\subsection{Context}\label{context}
+
+imgDito is a new Android app; the repo is empty with no commits. It is the start of a general image editor. Version 1 does two jobs:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Add a watermark to images while keeping the highest possible quality.
+\item
+  Combine several images (about 4) into one watermarked PDF.
+\end{enumerate}
+
+Watermarking existing PDFs is planned for later.
+
+Constraints from the user:
+
+\begin{itemize}
+\tightlist
+\item
+  A NativeActivity app in C/C++, with Java reached only through JNI.
+\item
+  Follow Matrix\_Player\textquotesingle s patterns (\texttt{/home/nerio/code/minervarr/Matrix\_Player}).
+\end{itemize}
+
+\subsection{Decisions made with the user}\label{decisions-made-with-the-user}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Watermark:} text, a logo (PNG with alpha), or both together.
+\item
+  \textbf{PDF:} one image per page, and each page takes its image\textquotesingle s size and aspect ratio. Images are never scaled down.
+\item
+  \textbf{Single-image export:} same format as the input. A JPEG is re-encoded at q≈98 with 4:4:4 chroma (no subsampling). A PNG stays PNG and is lossless.
+\item
+  \textbf{UI stack:} reuse \textbf{vk\_canvas} as a git submodule (Vulkan, widgets, FreeType text, app\_shell Android host, img\_decode\_kit plus turbojpeg).
+\item
+  \textbf{File picking:} use the \textbf{simplest picker possible now}, built on archive\_engine (\texttt{arc::fs}). A separate \textbf{file explorer project} will replace it later; this is recorded as a TODO.
+\end{itemize}
+
+\subsection{Approaches considered}\label{approaches-considered}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{UI:} vk\_canvas (chosen) or a fresh GLES3 + stb\_truetype UI. vk\_canvas already has the widgets, the text engine and the Android host, and it can grow into a full editor.
+\item
+  \textbf{Picker:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Android SAF picker with a small Java onActivityResult hook. Rejected: the user wants it to go through archive\_engine.
+  \item
+    A polished reusable picker now. Deferred to the separate file explorer project.
+  \item
+    A simple list picker in imgDito using \texttt{arc::fs::listDir} behind an interface (chosen).
+  \end{itemize}
+\end{itemize}
+
+\subsection{Goals / non-goals / anti-goals}\label{goals--non-goals--anti-goals}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Goals:} text and logo watermarks; full-resolution export; images to PDF with no recompression of JPEGs; a live preview that matches the export.
+\item
+  \textbf{Non-goals (v1):} watermarking existing PDFs, filters and editing tools, cloud files, iOS or desktop releases, Play Store.
+\item
+  \textbf{Anti-goals:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    A visible loss of quality.
+  \item
+    A downscaled export.
+  \item
+    Losing the EXIF rotation (photos coming out sideways).
+  \item
+    A preview that doesn\textquotesingle t match the export.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Repo layout (new)}\label{repo-layout-new}
+
+\begin{verbatim}
+imgDito/
+  framework/vk_canvas        (submodule: github.com/minervarr/Vk_Canvas_Lb_LAW)
+  framework/archive_engine   (submodule: github.com/minervarr/archive_engine; arc_fs only)
+  core/        platform-independent C++17: no UI, no JNI; unit-tested on Linux
+    image_io.{hh,cc}     decode full-res (turbojpeg / stb_image), EXIF orientation, encode JPEG (tjCompress2) / PNG
+    watermark.{hh,cc}    WatermarkSpec + renderLayer(spec, w, h) -> RGBA (FreeType text, logo resample, rotate, opacity, tiled)
+    compose.{hh,cc}      alpha-composite layer onto image
+    pdf_writer.{hh,cc}   minimal PDF 1.4 writer
+    tests/
+  gui/         screens on vk_canvas widgets
+    file_source.hh       IFileSource interface (the seam the future explorer plugs into)
+    simple_picker.{hh,cc} v1 picker implementing IFileSource
+    home_view, editor_view, export_view
+  android/     Gradle (AGP/NDK as in Matrix_Player), CMakeLists.txt, main.cc, manifest, Activity subclass
+  docs/superpowers/specs/2026-12-04-imgdito-v1-design.md
+  TODO.md
+\end{verbatim}
+
+\subsection{Key design points}\label{key-design-points}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Android host.} Copy the structure of \texttt{Matrix\_Player/android/}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{app/build.gradle}: compileSdk 36, NDK 29, minSdk 30. Use 30 rather than 26 because \texttt{MANAGE\_EXTERNAL\_STORAGE} and the \texttt{arc} Android library require it.
+  \item
+    ABIs: arm64-v8a and x86\_64.
+  \item
+    \texttt{CMakeLists.txt}: native\_app\_glue, the \texttt{-u\ ANativeActivity\_onCreate} link flag, the libjpeg-turbo \texttt{ExternalProject} block (\texttt{Matrix\_Player/android/CMakeLists.txt} \textasciitilde55-120), the shader compile through \texttt{VceShaders.cmake}, and the \texttt{afterEvaluate} hook that makes the merge-assets tasks depend on \texttt{buildCMake*}.
+  \item
+    \texttt{ImgDitoActivity\ extends\ io.nava.appshell.AppShellActivity} holds only \texttt{System.loadLibrary}, so imgDito adds no Java logic of its own.
+  \item
+    \textbf{Do not copy} Matrix\_Player\textquotesingle s keystore or passwords. Use debug signing.
+  \end{itemize}
+\item
+  \textbf{Entry point.} \texttt{android/src/main.cc} follows \texttt{Matrix\_Player/android/src/main.cc}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{arc::fs::setPlatformDirs}, \texttt{setAllFilesAccess}, \texttt{layout("imgdito")}
+  \item
+    then \texttt{AndroidHost} and the app window
+  \end{itemize}
+\item
+  \textbf{Storage.} \texttt{MANAGE\_EXTERNAL\_STORAGE}, requested through \texttt{app\_shell/os/storage\_permission} (\texttt{request\_all\_files\_access} / \texttt{has\_all\_files\_access}). The app is sideload-only.
+\item
+  \textbf{Simple picker (v1).}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    It uses \texttt{arc::fs::listDir}, keeps folders plus files filtered by extension (jpg/jpeg/png), and supports multi-select with ordering.
+  \item
+    It starts in \texttt{Layout::pictures}, with shortcut rows for Pictures, DCIM, Downloads and Documents.
+  \item
+    The UI is a \texttt{drawScrollList} with a parent row, following Matrix\_Player\textquotesingle s \texttt{drawFolderPicker} (\texttt{gui/src/player\_view.cc} \textasciitilde7868-7990).
+  \item
+    Everything goes through \texttt{IFileSource}, so the future explorer can replace it.
+  \end{itemize}
+\item
+  \textbf{Watermark rendering.} One CPU function renders both the preview and the export, which is what guarantees they match:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Text:} rasterized with FreeType (vendored in vk\_canvas\textquotesingle s font engine), using a TTF shipped as an asset.
+  \item
+    \textbf{Logo:} resampled with \texttt{img\_decode\_kit::resampleRGBA} (Magic Kernel Sharp).
+  \item
+    \textbf{Parameters:} text, color, size as a \% of the image\textquotesingle s short side, opacity, rotation, 9-point position or tiled, and logo scale.
+  \item
+    \textbf{Preview:} the same function renders the layer at screen resolution, and it is drawn over the photo texture.
+  \end{itemize}
+\item
+  \textbf{Image export.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Decode at full resolution.
+  \item
+    Apply the EXIF orientation.
+  \item
+    Composite the watermark layer.
+  \item
+    JPEG: re-encode at q98 with 4:4:4 and copy the EXIF block (orientation reset to 1).
+  \item
+    PNG: write PNG.
+  \item
+    Output goes to \texttt{Pictures/imgDito/\textless{}name\textgreater{}\_wm.\textless{}ext\textgreater{}}, then a MediaScanner scan runs through JNI so the Gallery sees it. Use the existing \texttt{publish\_image} in \texttt{activity\_bridge} if it fits better.
+  \end{itemize}
+\item
+  \textbf{PDF export (lossless path).} For each page:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{JPEG:} embedded byte-for-byte as \texttt{/DCTDecode}. EXIF orientation is handled with the page\textquotesingle s \texttt{cm} matrix, so it never needs a re-encode.
+  \item
+    \textbf{PNG:} pixels go in as \texttt{/FlateDecode} through the NDK\textquotesingle s system \texttt{libz}.
+  \item
+    \textbf{Watermark:} a second image XObject with an \texttt{/SMask} alpha, drawn on top.
+  \item
+    \textbf{Page size:} MediaBox equals the pixel size × 72 / 150 dpi (the builder picks the dpi constant).
+  \item
+    \textbf{Output:} \texttt{Documents/imgDito/\textless{}name\textgreater{}.pdf}.
+  \end{itemize}
+\item
+  \textbf{Threading.} Exports run on a worker thread. It signals completion with \texttt{host-\textgreater{}postAppEvent}, following the art-decode worker pattern in \texttt{Matrix\_Player/gui/src/player\_view.cc} \textasciitilde2630.
+\end{itemize}
+
+\subsection{Screens}\label{screens}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Home:} the selected images as a reorderable list with thumbnails; buttons for "Add images", "Watermark", "Export images" and "Make PDF".
+\item
+  \textbf{Picker:} the simple list picker described above.
+\item
+  \textbf{Editor:} the preview with the current image swipeable, and controls built from text field, slider, segmented and dropdown widgets. "Pick logo" reuses the picker.
+\item
+  \textbf{Export:} progress, then the result paths.
+\end{enumerate}
+
+\subsection{TODO.md content (to create)}\label{todomd-content-to-create}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{New project: file explorer.} A standalone, reusable, polished file explorer:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    data layer in archive\_engine: typed listing, an image/PDF MediaStore query, thumbnail cache, recent and favorite folders
+  \item
+    UI in vk\_canvas: thumbnail grid, breadcrumbs, multi-select
+  \end{itemize}
+\item[$\square$]
+  \textbf{Replace imgDito\textquotesingle s \texttt{SimplePicker} with the file explorer} through \texttt{IFileSource}, then delete \texttt{gui/simple\_picker.*}.
+\item[$\square$]
+  Watermark existing PDFs.
+\item[$\square$]
+  Accept images from Android "Share to" / "Open with".
+\item[$\square$]
+  Advanced editing: crop, rotate, filters.
+\end{itemize}
+
+\subsection{Implementation order}\label{implementation-order}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Scaffold the repo:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    add the submodules
+  \item
+    \texttt{core/} CMake and unit tests, built on Linux first
+  \item
+    the Android Gradle and CMake skeleton that opens an empty vk\_canvas window
+  \end{itemize}
+\item
+  \texttt{core/image\_io} + tests: decode, EXIF orientation, JPEG and PNG encode.
+\item
+  \texttt{core/watermark} + \texttt{compose} + tests: golden-pixel checks for opacity and position.
+\item
+  \texttt{core/pdf\_writer} + tests: output opens in \texttt{qpdf\ -\/-check}, and \texttt{pdfimages} shows the JPEG bytes unchanged.
+\item
+  \texttt{gui/}: IFileSource, SimplePicker, Home, Editor (live preview), Export.
+\item
+  The Android wiring: permission flow, MediaScanner, export worker.
+\item
+  Write \texttt{TODO.md} and the design spec in \texttt{docs/superpowers/specs/}, then commit with \texttt{git\_wrapper}.
+\end{enumerate}
+
+\subsection{Verification}\label{verification}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Linux:} \texttt{cmake\ -B\ build\ core\ \&\&\ ctest} runs the core unit tests: encode/decode roundtrip PSNR \textgreater{} 45 dB at q98, watermark pixel checks, and PDF validity through \texttt{qpdf\ -\/-check}.
+\item
+  \textbf{PDF quality:} \texttt{pdfimages\ -list\ out.pdf} shows the JPEG pages as \texttt{jpeg} at the original resolution, and their bytes are identical to the source files (\texttt{cmp}).
+\item
+  \textbf{Android build:} \texttt{cd\ android\ \&\&\ sh\ gradlew\ assembleDebug\ -\/-no-daemon}, then \texttt{adb\ install} and \texttt{adb\ logcat\ imgDito:V\ \textquotesingle{}*:S\textquotesingle{}}.
+\item
+  \textbf{On the device:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    grant all-files access
+  \item
+    pick 4 photos (including one taken in portrait)
+  \item
+    add text and a logo watermark
+  \item
+    export the images, then make a PDF
+  \item
+    check the Gallery and a PDF viewer: right orientation, full resolution, and the watermark exactly where the preview showed it
+  \end{itemize}
+\item
+  \textbf{Git:} use \texttt{git\_wrapper}, never plain \texttt{git}.
+\end{itemize}
+
+\end{document}
