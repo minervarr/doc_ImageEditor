@@ -6,7 +6,7 @@
 > (needs `src_ImageEditor` with `git submodule update --init --recursive`, plus siblings `src_VkCanvasLbLaw`, `src_VulkanFontEngine`).
 > UPDATE 2026-12-26: the Android repo `src_android_ImageEditor` now CONTAINS `src_ImageEditor` (submodule) instead of being nested in it; bundled libraries are `third_party/src_ArchiveEngine`, `third_party/libjpeg-turbo`, `third_party/freetype` (FreeType no longer comes from the font engine). Android commands: run them in `src_android_ImageEditor`, not `src_ImageEditor/android`.
 > The text below is the original and still shows the old single-repo commands. The shared engines are now found at
-> `../src_VkCanvasLbLaw`, `../src_VulkanFontEngine`, `../src_VkCompute` (override with VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR).
+> UPDATE 2026-12-26 (2): the canvas engine is bundled as `src_ImageEditor/third_party/src_VkCanvasLbLaw` (it nests `src_VulkanFontEngine`); `src_VkCompute` is not used. Android glue is in `src_android_ImageEditor/glue/android`. Older sibling-path text below is historic.
 
 # imgDito
 
