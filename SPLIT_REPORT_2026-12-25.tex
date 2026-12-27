@@ -1,0 +1,57 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{ImageEditor: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION imgDito -> src_ImgDito / doc_ImgDito / test_ImgDito   (2026-12-25)
+
+1. ARBOL Y CONTEOS
+src_ImgDito  (52 entradas git: 49 ficheros + .gitmodules + 2 gitlinks)  .gitignore CMakeLists.txt cmake/TurboJpeg.cmake assets/fonts(Inter-SemiBold.ttf, OFL.txt) core/(fuentes, sin tests, third_party/stb_image_write.h) gui/(15 fuentes UI, sin tests) android/(CMake, gradle, gradlew + gradle-wrapper.jar, java, manifest, res, src/main.cc) packaging/arch/PKGBUILD
+   submodulos: framework/archive_engine -> https://github.com/minervarr/src_ArchiveEngine.git, gitlink af4fa5940695b0a593ff3828fe2f3feddb61ddef (= HEAD remoto de git ls-remote = HEAD del src_ArchiveEngine local); third_party/libjpeg-turbo -> https://github.com/libjpeg-turbo/libjpeg-turbo.git, mismo SHA que el original 8c8cbedb93bc.
+doc_ImgDito  (12 ficheros) README.md (con cabecera SPLIT LAYOUT) TODO.md docs/manual (main.tex, README.tex, 5 capitulos, latexmkrc) docs/superpowers (plan y spec .md)
+test_ImgDito (12 ficheros) CMakeLists.txt .gitignore tests/core (8: check.hh test_util.hh test_main.cc + 5 *_test.cc) tests/gui (2)
+Cuentas: 72 ficheros versionados del original (sin submodulos): 49 en src, 10 en test, 12 en doc, y .gitmodules reescrito en src (49+10+12=71 + .gitmodules=72). Nuevos: CMakeLists y .gitignore de test, ninguno nuevo en doc / src.
+
+2. EDICIONES (todas declaradas)
+- CMakeLists.txt raiz y android/CMakeLists.txt: defectos VK_CANVAS_DIR/FONT_ENGINE_DIR/VKC_DIR pasan de ../Vk_Canvas_Lb_LAW, ../vulkan_font_engine, ../vk_compute a ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute (variables intactas como override). Quitado enable_testing/tests del raiz y de core/CMakeLists.txt (pasan a test_).
+- android/app/build.gradle: srcDir Java '../../../Vk_Canvas_Lb_LAW/...' -> '../../../src_VkCanvasLbLaw/...' (ruta fija en gradle, no hay variable; unico cambio no-CMake).
+- PKGBUILD y .gitignore: solo un comentario y quitada la linea docs/manual/build/.
+- .gitmodules: URL de archive_engine -> src_ArchiveEngine (mismo camino framework/archive_engine). libjpeg-turbo igual.
+- test_ImgDito/CMakeLists.txt: IMGDITO_SRC_DIR (defecto ../src_ImgDito, FATAL_ERROR claro si falta; probado con /nonexistent), IMGDITO_DOC_DIR (informativa); add_subdirectory(src); mismos targets imgdito_core_tests, imgdito_gui_tests y mismos nombres de test. IMGDITO_SOURCE_DIR apunta a src_ImgDito (watermark_test lee assets/fonts/Inter-SemiBold.ttf).
+- LICENSE: el original NO tiene LICENSE (solo OFL.txt de la fuente Inter, que va en assets). No se invento ninguna; falta LICENSE en src_ImgDito (el PKGBUILD declara AGPL3).
+- No hay CLAUDE.md/AGENTS.md en el original; la cabecera de mapeo de rutas se puso en README.md.
+
+3. CTEST (Debug, Ninja; siblings del reparto: src_VkCanvasLbLaw, src_VulkanFontEngine; la linea base uso los originales Vk_Canvas_Lb_LAW/vulkan_font_engine por -D)
+Linea base: cmake+build OK (86 pasos), ctest x3 -> 7/7 pasan las 3 veces (no intermitente). Reparto: build OK, ctest x3 -> 7/7 las 3 veces.
+test            baseline   reparto
+export          Passed x3  Passed x3
+export_worker   Passed x3  Passed x3
+harness         Passed x3  Passed x3
+image_io        Passed x3  Passed x3
+pdf_writer      Passed x3  Passed x3
+simple_picker   Passed x3  Passed x3
+watermark       Passed x3  Passed x3
+Mismo conjunto (7), mismos resultados; solo cambia el orden de ejecucion. No se probo el test de 48 MP de Release (build-rel) ni Android (sin SDK/NDK/slangc probados aqui): la parte Android NO se compilo, solo se reviso. src_ImgDito solo (cmake -S src) tambien configura y compila (74 pasos).
+Logs: _scratch/log_imgdito_{orig,split}_{cfg,build,ctest1..3}.txt
+
+4. DOCUMENTACION: docs/manual (lualatex+biber) compila igual en copia privada: original 9 paginas, reparto 9 paginas, rc=0 (latex_orig_ImgDito.log, latex_split_ImgDito.log).
+
+6. DECISIONES A CONFIRMAR
+ a) Defectos de las dependencias propias como hermanos (../src_X) y no como submodulos, porque el original ya las localizaba por variable; solo archive_engine (y libjpeg-turbo) son submodulos.
+ b) El cambio de ruta en build.gradle (Android).
+ c) docs/superpowers (md) y README quedan en .md, no convertidos a .tex.
+ d) Falta LICENSE (ver arriba).
+ e) gradle-wrapper.jar binario en src (imprescindible).
+ f) El submodulo archive_engine nuevo (src_ArchiveEngine af4fa59) ya no trae README/AGENTS/git_wrapper/tests del archive_engine viejo (c2c9fcd); el CMake de imgDito solo usa core/ asi que es compatible (verificado con el build).
+ g) No clasificado: nada. Fuera de los repos (no versionados): .superpowers/ (logs de gradle), build/, build-rel/.
+
+7. QUE CAMBIAR EN EL ORIGINAL / CONSUMIDORES
+ - Original imgDito: retirar docs/tests/README/TODO o sustituirlo por src_ImgDito; .gitmodules a src_ArchiveEngine.
+ - Quien construya imgDito debe tener src_VkCanvasLbLaw/src_VulkanFontEngine (y src_VkCompute opcional) como hermanos, o pasar VK_CANVAS_DIR/FONT_ENGINE_DIR/VKC_DIR. Los comandos de build del README (viejos) siguen en el texto original bajo la cabecera.
+ - Los tests se corren con test_ImgDito, no con el CMake raiz de src.
+
+\end{Verbatim}
+\end{document}
